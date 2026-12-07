@@ -1,0 +1,52 @@
+TAP version 13
+1..1
+# overriding timeout to 900
+# selftests: drivers/net/hw: vlan.py
+# # Interface: eth1, driver: st_gmac
+# TAP version 13
+# 1..6
+# ok 1 vlan.test.8021q_hw
+# # Exception| Traceback (most recent call last):
+# # Exception|   File "/usr/lib/kselftests/net/lib/py/ksft.py", line 440, in ksft_run
+# # Exception|     func(*args)
+# # Exception|     ~~~~^^^^^^^
+# # Exception|   File "/usr/lib/kselftests/drivers/net/hw/./vlan.py", line 113, in test
+# # Exception|     _setup(cfg, outer_proto, inner_proto, hw_strip)
+# # Exception|     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# # Exception|   File "/usr/lib/kselftests/drivers/net/hw/./vlan.py", line 91, in _setup
+# # Exception|     set_ethtool_feat(cfg.ifname, feat, feats)
+# # Exception|     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+# # Exception|   File "/usr/lib/kselftests/drivers/net/lib/py/feat.py", line 30, in set_ethtool_feat
+# # Exception|     eth_cmd = ethtool(" ".join(new), host=host)
+# # Exception|   File "/usr/lib/kselftests/net/lib/py/utils.py", line 279, in ethtool
+# # Exception|     return tool('ethtool', args, json=json, ns=ns, host=host)
+# # Exception|   File "/usr/lib/kselftests/net/lib/py/utils.py", line 255, in tool
+# # Exception|     cmd_obj = cmd(cmd_str, ns=ns, host=host)
+# # Exception|   File "/usr/lib/kselftests/net/lib/py/utils.py", line 101, in __init__
+# # Exception|     self.process(terminate=False, fail=fail, expect_fail=expect_fail,
+# # Exception|     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# # Exception|                  timeout=timeout)
+# # Exception|                  ^^^^^^^^^^^^^^^^
+# # Exception|   File "/usr/lib/kselftests/net/lib/py/utils.py", line 137, in process
+# # Exception|     raise CmdExitFailure("Command failed", self)
+# # Exception| net.lib.py.utils.CmdExitFailure: Command failed
+# # Exception| CMD: ethtool -K eth1 rx-vlan-offload off
+# # Exception|   EXIT: 1
+# # Exception|   STDOUT: Actual changes:
+# # Exception|           rx-vlan-hw-parse: on [requested off]
+# # Exception|   STDERR: Could not change any device features
+# # Exception| 
+# not ok 2 vlan.test.8021q_sw
+# ok 3 vlan.test.8021ad_hw
+# # CMD (success): ethtool -K eth1 rx-vlan-offload off rx-vlan-stag-hw-parse off
+# #   STDOUT: Actual changes:
+# #           rx-vlan-hw-parse: on [requested off]
+# ok 4 vlan.test.8021ad_sw # XFAIL rx-vlan-offload was not set to off
+# ok 5 vlan.test.qinq_hw
+# # CMD (success): ethtool -K eth1 rx-vlan-offload off rx-vlan-stag-hw-parse off
+# #   STDOUT: Actual changes:
+# #           rx-vlan-hw-parse: on [requested off]
+# ok 6 vlan.test.qinq_sw # XFAIL rx-vlan-offload was not set to off
+# # Totals: pass:3 fail:1 xfail:2 xpass:0 skip:0 error:0
+not ok 1 selftests: drivers/net/hw: vlan.py # exit=1
+# Totals: pass:0 fail:1 xfail:0 xpass:0 skip:0 error:0
